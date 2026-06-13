@@ -16,8 +16,9 @@ function genId() {
 }
 
 function toRecord(row) {
+  const dados = typeof row.dados === 'string' ? JSON.parse(row.dados) : row.dados
   return {
-    ...JSON.parse(row.dados),
+    ...dados,
     id: row.id,
     createdAt: row.created_at,
   }
